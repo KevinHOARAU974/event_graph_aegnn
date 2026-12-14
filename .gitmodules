@@ -25,3 +25,5 @@
 [submodule "external/ssla"]
 	path = external/ssla
 	url = https://github.com/haohq19/ssla/tree/master
+[submodule "ssla"]
+	url = https://github.com/KevinHOARAU974/ssla.git
