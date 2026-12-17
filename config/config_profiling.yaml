@@ -1,0 +1,15 @@
+dataloader:  
+  batch_size : &bs 8
+  num_workers: 8
+  pin_memory: True
+
+dataset_path: "./data/ncaltech101/"
+
+output_dir: "./adapted_sgformer/results/profiling/"
+
+model_path : "./cluster_checkpoint/logs_dagt/ncaltech101/detection/ipx64sgo/best_model_mAP_0.4483423047627263.pth"
+
+num_samples: 100
+warmup: 5
+
+depth: 2
