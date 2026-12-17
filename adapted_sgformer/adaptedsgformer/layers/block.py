@@ -157,6 +157,7 @@ class BlockDectectGT(nn.Module):
                     pooling_type = "voxel_pooling",
                     pooling_params = None,
                     blockGT_params = None,
+                    second_block = False,
                     ):
         super(BlockDectectGT, self).__init__()
 
@@ -193,6 +194,17 @@ class BlockDectectGT(nn.Module):
             # head_aggr=head_aggr,
             **blockGT_params
         )
+
+        self.second_block = second_block
+        if self.second_block:
+
+            self.blockGT2 = BlockGT(
+            out_channels,
+            out_channels,
+            # head_aggr=head_aggr,
+            **blockGT_params
+        )
+
     
     def forward(self, batch: Batch):
 
@@ -212,5 +224,9 @@ class BlockDectectGT(nn.Module):
         data.x = self.proj(data.x)
 
         data.x = self.blockGT(data)
+
+        if self.second_block:
+
+            data.x = self.blockGT2(data)
 
         return data

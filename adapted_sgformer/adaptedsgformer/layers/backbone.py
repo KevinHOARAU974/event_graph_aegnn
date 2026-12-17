@@ -148,6 +148,8 @@ class BackboneGT(nn.Module):
             #Num linear attention block
             for i in range(num_blocks):
 
+                second_block = False
+
                 block_gt_params = {"num_heads": num_heads,
                                     "local" : local_type_list[i],
                                     "alpha" : alpha,
@@ -185,7 +187,8 @@ class BackboneGT(nn.Module):
                     if pooling_type_list[i] == 'voxel_pooling':
                         pooling_params['aggr'] = 'mean'
                     cart = T.Cartesian(norm=True, cat=False, max_value=max_vals_for_cartesian[i])
-                    pooling_params['transform'] = cart                
+                    pooling_params['transform'] = cart 
+                    second_block = True               
 
                 self.block_dagt.append(BlockDectectGT(hidden_channels_list[i],
                                                 hidden_channels_list[i+1],
@@ -195,7 +198,8 @@ class BackboneGT(nn.Module):
                                                 factors= factors,
                                                 pooling_type= pooling_type_list[i],
                                                 pooling_params=pooling_params,
-                                                blockGT_params=block_gt_params)
+                                                blockGT_params=block_gt_params,
+                                                second_block=second_block)
                 )
 
         
