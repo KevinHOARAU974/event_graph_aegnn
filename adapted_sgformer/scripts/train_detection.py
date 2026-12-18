@@ -201,6 +201,12 @@ if __name__ == '__main__':
     print(model)
 
     num_params = sum([np.prod(p.size()) for p in model.parameters()])
+    backbone_params = sum([np.prod(p.size()) for p in model.backbone.parameters()])
+    head_params = sum([np.prod(p.size()) for p in model.head.parameters()])
+
+    print(f'Total : {num_params}')
+    print(f'Backbone: {backbone_params}')
+    print(f'Head : {head_params}')
     print(f"Training with {num_params} number of parameters.")
 
     wandb.config.update({

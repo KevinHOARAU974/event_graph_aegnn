@@ -182,13 +182,14 @@ class BackboneGT(nn.Module):
                     block_gt_params["dropout_attn"] = dropout_attn
                     cart = T.Cartesian(norm=True, cat=False, max_value=max_vals_for_cartesian[i])
                     pooling_params['transform'] = cart
+                    second_block = True
 
                 if i==num_blocks-1:
                     if pooling_type_list[i] == 'voxel_pooling':
                         pooling_params['aggr'] = 'mean'
                     cart = T.Cartesian(norm=True, cat=False, max_value=max_vals_for_cartesian[i])
                     pooling_params['transform'] = cart 
-                    second_block = True               
+                            
 
                 self.block_dagt.append(BlockDectectGT(hidden_channels_list[i],
                                                 hidden_channels_list[i+1],
